@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Awa ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at top,#4b1b30,#1b0a13 65%);color:#fff4f7;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;padding:22px;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;bottom:-35px;color:#ff8eae;opacity:.0;animation:float 9s linear forwards}
+@keyframes float{10%{opacity:.55}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.wrap{width:100%;max-width:460px;position:relative;z-index:1;text-align:center}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;color:#f5a9c0;margin-bottom:18px}
+h1{font-size:clamp(30px,8vw,42px);color:#ffe1e9;margin-bottom:12px}
+.sub{font:14px Arial,sans-serif;color:#dcb5c1;line-height:1.7;margin:0 auto 25px;max-width:330px}
+.card{min-height:330px;background:rgba(255,240,245,.97);color:#55283a;border:1px solid #e7a6bb;border-radius:18px;padding:28px 24px;box-shadow:0 18px 55px #0007;display:flex;flex-direction:column;justify-content:center;animation:enter .5s ease}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card .tag{font:10px Arial,sans-serif;letter-spacing:3px;color:#b34e70;margin-bottom:18px}
+.card h2{font-size:25px;color:#9e3659;margin-bottom:18px}
+.card p{font-size:15px;line-height:1.9;margin-bottom:12px}
+.card .big{font-size:19px;line-height:1.7}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px}
+button{border:0;border-radius:30px;padding:12px 22px;background:#d85b81;color:white;font-size:14px;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.secondary{background:transparent;border:1px solid #d88aa4;color:#ffdce6}
+#count{font:12px Arial,sans-serif;color:#d7a6b6;min-width:42px}
+.music{margin-top:20px;font:12px Arial,sans-serif;color:#dcb5c1}
+.music button{margin-top:9px;padding:10px 18px}
+.footer{margin-top:22px;font:10px Arial,sans-serif;letter-spacing:2px;color:#a77c8b}
+.envelope{font-size:62px;margin:18px 0 8px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main class="wrap">
+  <div class="kicker">A LETTER FROM MY HEART</div>
+  <h1>For Awa ❤️</h1>
+  <p class="sub">Ada sesuatu yang ingin aku sampaikan. Bacanya pelan-pelan, ya.</p>
+
+  <section class="card" id="slide" aria-live="polite">
+    <div class="tag">A LITTLE MESSAGE</div>
+    <div class="envelope">💌</div>
+    <h2>Untuk Awa</h2>
+    <p class="big">Aku punya beberapa hal yang ingin aku sampaikan dari hati.</p>
+    <p>Tekan tombol di bawah untuk mulai membaca.</p>
+  </section>
+
+  <div class="controls">
+    <button class="secondary" id="back" onclick="move(-1)" disabled>Kembali</button>
+    <span id="count">1 / 5</span>
+    <button id="next" onclick="move(1)">Mulai ❤️</button>
+  </div>
+
+  <div class="music">
+    <div>Musik untuk menemani surat ini</div>
+    <button id="musicBtn" onclick="toggleMusic()">♫ Putar musik</button>
+  </div>
+  <div class="footer">MADE WITH LOVE, JUST FOR AWA</div>
+</main>
+
+<audio id="music" loop preload="metadata">
+  <source src="spark-coldplay.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const slides = [
+  {
+    tag:"A LITTLE MESSAGE",
+    title:"Untuk Awa ❤️",
+    body:[
+      "Aku punya beberapa hal yang ingin aku sampaikan dari hati.",
+      "Aku harap kamu mau baca surat ini sampai selesai."
+    ]
+  },
+  {
+    tag:"I KNOW I WAS WRONG",
+    title:"Aku sadar...",
+    body:[
+      "Aku mau minta maaf karena aku sering bikin kamu nangis, marah, dan kesel sama sikap aku.",
+      "Aku sadar mungkin ada perkataan atau perbuatan aku yang bikin hati kamu capek. Maaf karena aku belum selalu bisa menjaga perasaan kamu."
+    ]
+  },
+  {
+    tag:"I'M REALLY SORRY",
+    title:"Maaf ya, sayang...",
+    body:[
+      "Kamu nggak seharusnya terus-terusan ngerasain sedih karena kesalahan aku. Aku nggak mau menganggap tangisan atau rasa kesal kamu sebagai hal sepele.",
+      "Aku tahu bilang maaf aja nggak langsung menghapus rasa kecewa kamu. Aku juga nggak mau mencari alasan atau menyalahkan keadaan atas kesalahan aku."
+    ]
+  },
+  {
+    tag:"MY PROMISE",
+    title:"Aku mau belajar",
+    body:[
+      "Aku mau belajar lebih sabar, lebih mendengarkan, dan mikir dulu sebelum bicara atau bertindak. Kalau ada masalah, aku mau berusaha ngobrol baik-baik, bukan malah bikin keadaan makin berat.",
+      "Aku tahu perubahan harus dibuktikan lewat sikap, bukan cuma janji. Aku akan berusaha memperbaiki diri sedikit demi sedikit."
+    ]
+  },
+  {
+    tag:"ONE LAST THING",
+    title:"Maafin aku, ya? 🥺",
+    body:[
+      "Terima kasih karena sudah mau membaca sampai akhir. Aku sayang sama kamu dan aku menghargai perasaan kamu.",
+      "Aku nggak akan memaksa kamu untuk langsung memaafkan aku. Aku cuma berharap bisa mendapat kesempatan untuk menunjukkan bahwa aku sungguh-sungguh ingin jadi lebih baik.",
+      "Sekali lagi, maaf ya, Awa. ❤️"
+    ],
+    sign:"Dari aku, yang masih terus belajar menyayangimu dengan lebih baik."
+  }
+];
+
+let current=0;
+const slideEl=document.getElementById("slide");
+const back=document.getElementById("back");
+const next=document.getElementById("next");
+const count=document.getElementById("count");
+
+function render(){
+  const s=slides[current];
+  slideEl.innerHTML="";
+  const tag=document.createElement("div"); tag.className="tag"; tag.textContent=s.tag;
+  const title=document.createElement("h2"); title.textContent=s.title;
+  slideEl.append(tag,title);
+  s.body.forEach(text=>{
+    const p=document.createElement("p"); p.textContent=text; slideEl.appendChild(p);
+  });
+  if(s.sign){
+    const sign=document.createElement("p");
+    sign.style.cssText="margin-top:18px;text-align:right;color:#9e3659;font-style:italic";
+    sign.textContent=s.sign; slideEl.appendChild(sign);
+  }
+  count.textContent=(current+1)+" / "+slides.length;
+  back.disabled=current===0;
+  next.textContent=current===slides.length-1?"Baca lagi ↺":"Lanjut →";
+}
+function move(direction){
+  if(current===slides.length-1 && direction===1){current=0;}
+  else{current=Math.max(0,Math.min(slides.length-1,current+direction));}
+  render();
+}
+const music=document.getElementById("music");
+function toggleMusic(){
+  const btn=document.getElementById("musicBtn");
+  if(music.paused){
+    music.play().then(()=>btn.textContent="♫ Matikan musik").catch(()=>alert("Pastikan file spark-coldplay.mp3 tetap satu folder dengan index.html."));
+  }else{music.pause();btn.textContent="♫ Putar musik";}
+}
+function makeHeart(){
+  const h=document.createElement("span"); h.className="heart"; h.textContent="♥";
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(12+Math.random()*18)+"px";
+  h.style.animationDuration=(6+Math.random()*6)+"s";
+  document.getElementById("hearts").appendChild(h);
+  setTimeout(()=>h.remove(),12500);
+}
+setInterval(makeHeart,650);
+</script>
+</body>
+</html>
